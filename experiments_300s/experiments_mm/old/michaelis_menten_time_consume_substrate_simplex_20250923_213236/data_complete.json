@@ -1,0 +1,770 @@
+[
+    {
+        "id": 0,
+        "coordinates": [
+            0.0,
+            0.0,
+            1.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.0,
+            1.0
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 1,
+        "coordinates": [
+            0.0,
+            0.143,
+            0.857
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.143,
+            0.857
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 2,
+        "coordinates": [
+            0.0,
+            0.286,
+            0.714
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.286,
+            0.714
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 3,
+        "coordinates": [
+            0.0,
+            0.429,
+            0.571
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.429,
+            0.571
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 4,
+        "coordinates": [
+            0.0,
+            0.571,
+            0.429
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.571,
+            0.429
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 5,
+        "coordinates": [
+            0.0,
+            0.714,
+            0.286
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.714,
+            0.286
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 6,
+        "coordinates": [
+            0.0,
+            0.857,
+            0.143
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            0.857,
+            0.143
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 7,
+        "coordinates": [
+            0.0,
+            1.0,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.0,
+            1.0,
+            0.0
+        ],
+        "iterations_per_simulation": NaN,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": NaN
+    },
+    {
+        "id": 8,
+        "coordinates": [
+            0.143,
+            0.0,
+            0.857
+        ],
+        "objective_value": 62.229440925243956,
+        "gradient_vector": [
+            -16.915996112323192,
+            12.95195127758615,
+            -47.95270663125161
+        ],
+        "terminal_point_gradient_vector": [
+            0.14163236397536172,
+            0.0010471482163372163,
+            0.8531230867734692
+        ],
+        "iterations_per_simulation": 1000.0,
+        "margin_of_error": 0.40494066655145994,
+        "vertical_simulations": 150,
+        "simulation_time": 64.42600778793246
+    },
+    {
+        "id": 9,
+        "coordinates": [
+            0.143,
+            0.143,
+            0.714
+        ],
+        "objective_value": 75.07950170724276,
+        "gradient_vector": [
+            -25.043621478524,
+            9.827682852078892,
+            -79.20427533901433
+        ],
+        "terminal_point_gradient_vector": [
+            0.1409752561602634,
+            0.14379455522559687,
+            0.7075964385697575
+        ],
+        "iterations_per_simulation": 1201.84,
+        "margin_of_error": 0.9847749137808366,
+        "vertical_simulations": 50,
+        "simulation_time": 77.87903803887649
+    },
+    {
+        "id": 10,
+        "coordinates": [
+            0.143,
+            0.286,
+            0.571
+        ],
+        "objective_value": 93.61968931017178,
+        "gradient_vector": [
+            -28.478751867013273,
+            14.781957791360805,
+            -141.51992115250985
+        ],
+        "terminal_point_gradient_vector": [
+            0.14069753038890284,
+            0.2871951018347314,
+            0.5595583006116239
+        ],
+        "iterations_per_simulation": 1496.2,
+        "margin_of_error": 1.3617560522589054,
+        "vertical_simulations": 50,
+        "simulation_time": 97.55530571355654
+    },
+    {
+        "id": 11,
+        "coordinates": [
+            0.143,
+            0.429,
+            0.429
+        ],
+        "objective_value": 125.22847047004863,
+        "gradient_vector": [
+            -50.710086677026894,
+            8.448526260039356,
+            -249.2641077909006
+        ],
+        "terminal_point_gradient_vector": [
+            0.13890015622541388,
+            0.4296830522300673,
+            0.40884732491066206
+        ],
+        "iterations_per_simulation": 1987.72,
+        "margin_of_error": 1.4158424442749191,
+        "vertical_simulations": 50,
+        "simulation_time": 131.32269386355802
+    },
+    {
+        "id": 12,
+        "coordinates": [
+            0.143,
+            0.571,
+            0.286
+        ],
+        "objective_value": 185.7732408877735,
+        "gradient_vector": [
+            -43.40273356123542,
+            35.70836007186145,
+            -497.86132016762355
+        ],
+        "terminal_point_gradient_vector": [
+            0.13949094610852508,
+            0.573886973920469,
+            0.24574856743794207
+        ],
+        "iterations_per_simulation": 2979.44,
+        "margin_of_error": 2.150639436808504,
+        "vertical_simulations": 50,
+        "simulation_time": 195.25856459318211
+    },
+    {
+        "id": 13,
+        "coordinates": [
+            0.143,
+            0.714,
+            0.143
+        ],
+        "objective_value": 378.1013732047983,
+        "gradient_vector": [
+            -209.32025944754557,
+            -40.73064923311221,
+            -1766.969302982633
+        ],
+        "terminal_point_gradient_vector": [
+            0.12607673248408088,
+            0.7107069806100552,
+            0.00014285714285713902
+        ],
+        "iterations_per_simulation": 6046.96,
+        "margin_of_error": 4.809985860815582,
+        "vertical_simulations": 50,
+        "simulation_time": 398.4865490568374
+    },
+    {
+        "id": 14,
+        "coordinates": [
+            0.143,
+            0.857,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.143,
+            0.857,
+            0.0
+        ],
+        "iterations_per_simulation": 16800.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 999.9906628733703
+    },
+    {
+        "id": 15,
+        "coordinates": [
+            0.286,
+            0.0,
+            0.714
+        ],
+        "objective_value": 72.1106329482872,
+        "gradient_vector": [
+            -12.830310331188208,
+            -2.011786312046627,
+            -96.41690394105277
+        ],
+        "terminal_point_gradient_vector": [
+            0.2849626862941025,
+            -0.0001626502758666851,
+            0.7062048201986869
+        ],
+        "iterations_per_simulation": 1000.0,
+        "margin_of_error": 0.9351001399936496,
+        "vertical_simulations": 50,
+        "simulation_time": 74.97384266442815
+    },
+    {
+        "id": 16,
+        "coordinates": [
+            0.286,
+            0.143,
+            0.571
+        ],
+        "objective_value": 89.68855466050815,
+        "gradient_vector": [
+            -10.153899847687185,
+            3.509333093226484,
+            -135.56161425963427
+        ],
+        "terminal_point_gradient_vector": [
+            0.28517907055960184,
+            0.1432837249623896,
+            0.5600400218829247
+        ],
+        "iterations_per_simulation": 1254.84,
+        "margin_of_error": 1.123673569822558,
+        "vertical_simulations": 50,
+        "simulation_time": 93.72135154635185
+    },
+    {
+        "id": 17,
+        "coordinates": [
+            0.286,
+            0.286,
+            0.429
+        ],
+        "objective_value": 120.28505318482382,
+        "gradient_vector": [
+            -28.469622605555653,
+            -9.705138783418656,
+            -250.72969044760148
+        ],
+        "terminal_point_gradient_vector": [
+            0.28369826847767776,
+            0.28521535230108924,
+            0.40872883448153924
+        ],
+        "iterations_per_simulation": 1671.24,
+        "margin_of_error": 1.3713295936583632,
+        "vertical_simulations": 50,
+        "simulation_time": 125.77432361592412
+    },
+    {
+        "id": 18,
+        "coordinates": [
+            0.286,
+            0.429,
+            0.286
+        ],
+        "objective_value": 177.38763611114717,
+        "gradient_vector": [
+            -1.9144366859763238,
+            25.741284791847182,
+            -483.7453828518777
+        ],
+        "terminal_point_gradient_vector": [
+            0.2858452203132913,
+            0.43108114900051064,
+            0.24688982239368693
+        ],
+        "iterations_per_simulation": 2499.36,
+        "margin_of_error": 2.173905181187292,
+        "vertical_simulations": 50,
+        "simulation_time": 186.98985055505477
+    },
+    {
+        "id": 19,
+        "coordinates": [
+            0.286,
+            0.571,
+            0.143
+        ],
+        "objective_value": 353.7852854378557,
+        "gradient_vector": [
+            -3.8387414713662413,
+            53.059944174820764,
+            -1669.101427859987
+        ],
+        "terminal_point_gradient_vector": [
+            0.28568964280373127,
+            0.5752898266609269,
+            0.008055346054758883
+        ],
+        "iterations_per_simulation": 4950.36,
+        "margin_of_error": 3.913094123450464,
+        "vertical_simulations": 50,
+        "simulation_time": 373.608840414219
+    },
+    {
+        "id": 20,
+        "coordinates": [
+            0.286,
+            0.714,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.286,
+            0.714,
+            0.0
+        ],
+        "iterations_per_simulation": 14341.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 999.9920571663371
+    },
+    {
+        "id": 21,
+        "coordinates": [
+            0.429,
+            0.0,
+            0.571
+        ],
+        "objective_value": 88.21864528841206,
+        "gradient_vector": [
+            -6.06624791530373,
+            0.8127198727143657,
+            -130.4158170996908
+        ],
+        "terminal_point_gradient_vector": [
+            0.4285095518390837,
+            6.570733218919777e-05,
+            0.5604560528115611
+        ],
+        "iterations_per_simulation": 1000.0,
+        "margin_of_error": 1.0481767238436046,
+        "vertical_simulations": 50,
+        "simulation_time": 92.65249743085764
+    },
+    {
+        "id": 22,
+        "coordinates": [
+            0.429,
+            0.143,
+            0.429
+        ],
+        "objective_value": 116.54481560514176,
+        "gradient_vector": [
+            3.8432655387937764,
+            12.66589804242332,
+            -230.29974380470597
+        ],
+        "terminal_point_gradient_vector": [
+            0.4293107229611667,
+            0.14402402118871346,
+            0.4103805687823001
+        ],
+        "iterations_per_simulation": 1336.56,
+        "margin_of_error": 1.5205385493128079,
+        "vertical_simulations": 50,
+        "simulation_time": 122.32153220528939
+    },
+    {
+        "id": 23,
+        "coordinates": [
+            0.429,
+            0.286,
+            0.286
+        ],
+        "objective_value": 174.48075536529836,
+        "gradient_vector": [
+            6.136695571775173,
+            19.362867709756454,
+            -472.37394325170703
+        ],
+        "terminal_point_gradient_vector": [
+            0.4294961437612346,
+            0.2875654623732667,
+            0.24780918832082036
+        ],
+        "iterations_per_simulation": 2000.28,
+        "margin_of_error": 2.629487498411333,
+        "vertical_simulations": 50,
+        "simulation_time": 183.6432129947214
+    },
+    {
+        "id": 24,
+        "coordinates": [
+            0.429,
+            0.429,
+            0.143
+        ],
+        "objective_value": 347.78428294435406,
+        "gradient_vector": [
+            24.242294919676468,
+            50.62440013280762,
+            -1577.5977286968268
+        ],
+        "terminal_point_gradient_vector": [
+            0.4309599576419802,
+            0.4330929161302474,
+            0.015453299715438351
+        ],
+        "iterations_per_simulation": 3983.44,
+        "margin_of_error": 4.294772331102333,
+        "vertical_simulations": 50,
+        "simulation_time": 370.33630747916504
+    },
+    {
+        "id": 25,
+        "coordinates": [
+            0.429,
+            0.571,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.429,
+            0.571,
+            0.0
+        ],
+        "iterations_per_simulation": 11080.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 999.8606400251279
+    },
+    {
+        "id": 26,
+        "coordinates": [
+            0.571,
+            0.0,
+            0.429
+        ],
+        "objective_value": 115.65370274127656,
+        "gradient_vector": [
+            3.697126411196501,
+            9.53436806172192,
+            -223.8745753029678
+        ],
+        "terminal_point_gradient_vector": [
+            0.571298907805016,
+            0.0007708411107917112,
+            0.4109000352002988
+        ],
+        "iterations_per_simulation": 1000.0,
+        "margin_of_error": 1.2177943972301417,
+        "vertical_simulations": 50,
+        "simulation_time": 120.72521282833335
+    },
+    {
+        "id": 27,
+        "coordinates": [
+            0.571,
+            0.143,
+            0.286
+        ],
+        "objective_value": 174.52909821453818,
+        "gradient_vector": [
+            -11.413251015368285,
+            -3.652061586453975,
+            -488.12941897345127
+        ],
+        "terminal_point_gradient_vector": [
+            0.5700772536749706,
+            0.1427047356267602,
+            0.24653537884254356
+        ],
+        "iterations_per_simulation": 1500.6,
+        "margin_of_error": 1.9499665118874545,
+        "vertical_simulations": 50,
+        "simulation_time": 183.66837534352385
+    },
+    {
+        "id": 28,
+        "coordinates": [
+            0.571,
+            0.286,
+            0.143
+        ],
+        "objective_value": 348.8624450203549,
+        "gradient_vector": [
+            -26.705361352965035,
+            -13.218402032086493,
+            -1623.5272234139372
+        ],
+        "terminal_point_gradient_vector": [
+            0.5688409066782244,
+            0.28493130959080415,
+            0.011739960509667718
+        ],
+        "iterations_per_simulation": 3009.24,
+        "margin_of_error": 5.345248424441597,
+        "vertical_simulations": 50,
+        "simulation_time": 369.860584320802
+    },
+    {
+        "id": 29,
+        "coordinates": [
+            0.571,
+            0.429,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.571,
+            0.429,
+            0.0
+        ],
+        "iterations_per_simulation": 8768.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 999.6893325055947
+    },
+    {
+        "id": 30,
+        "coordinates": [
+            0.714,
+            0.0,
+            0.286
+        ],
+        "objective_value": 174.6209537944881,
+        "gradient_vector": [
+            -25.300652008926534,
+            -19.614198682825673,
+            -497.8769945834806
+        ],
+        "terminal_point_gradient_vector": [
+            0.7119544755801264,
+            -0.0015857821516938658,
+            0.24574730018204716
+        ],
+        "iterations_per_simulation": 1000.0,
+        "margin_of_error": 2.3316016335801466,
+        "vertical_simulations": 50,
+        "simulation_time": 183.63376324845171
+    },
+    {
+        "id": 31,
+        "coordinates": [
+            0.714,
+            0.143,
+            0.143
+        ],
+        "objective_value": 343.2467822174001,
+        "gradient_vector": [
+            29.718361548975068,
+            36.57481147990172,
+            -1578.590631653589
+        ],
+        "terminal_point_gradient_vector": [
+            0.7164026904225873,
+            0.14595702537657992,
+            0.01537302481802047
+        ],
+        "iterations_per_simulation": 2006.84,
+        "margin_of_error": 4.231516452680109,
+        "vertical_simulations": 50,
+        "simulation_time": 362.49101372141854
+    },
+    {
+        "id": 32,
+        "coordinates": [
+            0.714,
+            0.286,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.714,
+            0.286,
+            0.0
+        ],
+        "iterations_per_simulation": 5794.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 999.2926337748871
+    },
+    {
+        "id": 33,
+        "coordinates": [
+            0.857,
+            0.0,
+            0.143
+        ],
+        "objective_value": 341.56683004090667,
+        "gradient_vector": [
+            35.50371984698503,
+            40.19429402704969,
+            -1590.684581879834
+        ],
+        "terminal_point_gradient_vector": [
+            0.8598704290275894,
+            0.0032496557773650683,
+            0.014395244857575512
+        ],
+        "iterations_per_simulation": 1000.0,
+        "margin_of_error": 4.520917864373154,
+        "vertical_simulations": 50,
+        "simulation_time": 361.19013949610564
+    },
+    {
+        "id": 34,
+        "coordinates": [
+            0.857,
+            0.143,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            0.857,
+            0.143,
+            0.0
+        ],
+        "iterations_per_simulation": 2802.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 999.7880153550658
+    },
+    {
+        "id": 35,
+        "coordinates": [
+            1.0,
+            0.0,
+            0.0
+        ],
+        "objective_value": -1,
+        "gradient_vector": null,
+        "terminal_point_gradient_vector": [
+            1.0,
+            0.0,
+            0.0
+        ],
+        "iterations_per_simulation": 10.0,
+        "margin_of_error": -1,
+        "vertical_simulations": 50,
+        "simulation_time": 0.00609013769214619
+    }
+]

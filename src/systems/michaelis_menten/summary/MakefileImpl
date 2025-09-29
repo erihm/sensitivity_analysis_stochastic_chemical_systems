@@ -1,0 +1,3 @@
+
+out/000_eventTrace.pdf: out/000_eventTrace.tex out/000_eventTrace.tex out/commonPreamble.fmt
+	mod_post --mode compileTikz "out/000_eventTrace" "out/000_eventTrace" 1
