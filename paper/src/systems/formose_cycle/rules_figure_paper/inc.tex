@@ -1,0 +1,34 @@
+% !TEX root = ../../journal.tex
+\newcommand\ruleScale{0.5}
+\newcommand\preContent{\scriptsize}
+
+\renewcommand\dpoRuleRaw[3]{%
+    \begin{tikzpicture}[gCat, baseline={([yshift=-0.5ex]K.center)}]
+        \node[vCat, label=above:$L$] (L) {#1};
+        \node[vCat, label=above:$K$, right=of L] (K) {#2};
+        \node[vCat, label=above:$R$, right=of K] (R) {#3};
+        \draw[eMorphism] (K) to (L); 
+        \draw[eMorphism] (K) to (R); 
+    \end{tikzpicture}%
+}
+% [includegraphics options] fileL fileK fileR
+\renewcommand\dpoRule[4][]{%
+    \dpoRuleRaw{\includegraphics[#1]{#2}}{\includegraphics[#1]{#3}}{\includegraphics[#1]{#4}}
+}
+
+\subcaptionbox{Keto-enol isomerization ->}[0.45\textwidth]{
+\preContent
+	\dpoRule[scale=\ruleScale]{figures/rules/out/001_r_0_11300100_L.pdf}{figures/rules/out/001_r_0_11300100_K.pdf}{figures/rules/out/001_r_0_11300100_R.pdf}
+}
+\subcaptionbox{Keto-enol isomerization <-}[0.45\textwidth]{
+\preContent
+	\dpoRule[scale=\ruleScale]{figures/rules/out/004_r_1_11300100_L.pdf}{figures/rules/out/004_r_1_11300100_K.pdf}{figures/rules/out/004_r_1_11300100_R.pdf}
+}
+\subcaptionbox{Aldol addition ->}[0.45\textwidth]{
+\preContent
+	\dpoRule[scale=\ruleScale]{figures/rules/out/007_r_2_11300100_L.pdf}{figures/rules/out/007_r_2_11300100_K.pdf}{figures/rules/out/007_r_2_11300100_R.pdf}
+}
+\subcaptionbox{Aldol addition <-}[0.45\textwidth]{
+\preContent
+	\dpoRule[scale=\ruleScale]{figures/rules/out/010_r_3_11300100_L.pdf}{figures/rules/out/010_r_3_11300100_K.pdf}{figures/rules/out/010_r_3_11300100_R.pdf}
+}
