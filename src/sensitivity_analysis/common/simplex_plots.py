@@ -9,6 +9,9 @@ import numpy as np
 import ast  # to safely parse the string tuple
 from mpl_toolkits.mplot3d import Axes3D
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+import pandas as pd
+from matplotlib import cm
+import matplotlib as mpl
 
 
 def scale_vectors(data, max_length):    
@@ -298,3 +301,163 @@ def plot_simplex_projected_gradients_objective_3d(json_file, vectors_dict, save_
     plt.savefig(save_path, dpi=500, bbox_inches='tight', pad_inches=0.5)
     plt.show()
     
+
+def plot_simplex_uncertainty_subplots(processed_csv_path, save_path="simplex_uncertainty_subplots.png"):
+    """
+    Creates three subplots (dim = 0,1,2), each showing the 2D simplex projection
+    with points colored by Angle Uncertainty.
+    """
+
+    # --- Helper: barycentric → 2D cartesian ---
+    def barycentric_to_cartesian(coords):
+        v1 = np.array([0, 0])                       # binding
+        v2 = np.array([1, 0])                       # unbinding
+        v3 = np.array([0.5, np.sqrt(3)/2])          # catalysis
+        x, y, z = coords
+        return x*v1 + y*v2 + z*v3
+
+    # --- Load processed CSV ---
+    df = pd.read_csv(processed_csv_path)
+
+    # Parse Point x → numpy array
+    def parse_point(pt):
+        pt = pt.strip()[1:-1]     # remove brackets
+        return np.array([float(x) for x in pt.split()])
+
+    df["PointArray"] = df["Point x"].apply(parse_point)
+
+    # Convert to 2D simplex coordinates
+    df["Cartesian"] = df["PointArray"].apply(barycentric_to_cartesian)
+
+    # Global color range (only for values >= 0)
+    mask_valid = df["Angle Uncertainty"] > 5
+    if mask_valid.any():
+        vmin = df.loc[mask_valid, "Angle Uncertainty"].min()
+        vmax = df.loc[mask_valid, "Angle Uncertainty"].max()
+    else:
+        vmin, vmax = 0, 1  # fallback to avoid errors
+
+    norm = plt.Normalize(vmin=vmin, vmax=vmax)
+    cmap = cm.winter
+
+    fig, axes = plt.subplots(1, 3, figsize=(18, 6))
+
+    corner_labels = ["Aldol-add-forward", "unbinding", "catalysis"]
+    corner_positions = [
+        np.array([0.25, -0.1]),
+        np.array([0.7, -0.1]),
+        np.array([0.5, np.sqrt(3)/2 + 0.1])
+    ]
+
+    for dim in [0, 1, 2]:
+        ax = axes[dim]
+        df_dim = df[df["dim"] == dim]
+
+        # ----- triangle corner labels
+        # Annotate corners (no triangle outline)
+        ax.text(0.25, -0.1, "Aldol-add-forward", ha="right", va="top")
+        ax.text(0.7, -0.1, "Aldol-add-backward", ha="left", va="top")
+        ax.text(0.5, np.sqrt(3)/2 + 0.1, "Keto-enol", ha="center", va="bottom")
+
+        # ax.text(corner_positions[0][0], corner_positions[0][1] - 0.08, corner_labels[0], ha='center')
+        # ax.text(corner_positions[1][0], corner_positions[1][1] - 0.08, corner_labels[1], ha='center')
+        # ax.text(corner_positions[2][0], corner_positions[2][1] + 0.08, corner_labels[2], ha='center')
+
+        # ----- separate valid and invalid points
+        df_valid = df_dim[df_dim["Angle Uncertainty"] >= 0]
+        df_invalid = df_dim[df_dim["Angle Uncertainty"] == -1]
+
+        # ----- plot invalid ones: black X
+        if len(df_invalid) > 0:
+            pts_invalid = np.vstack(df_invalid["Cartesian"].values)
+            ax.scatter(
+                pts_invalid[:, 0], pts_invalid[:, 1],
+                c="k", marker="x", s=40
+            )
+
+        # ----- plot valid colored points
+        if len(df_valid) > 0:
+            pts = np.vstack(df_valid["Cartesian"].values)
+            cols = df_valid["Angle Uncertainty"].values
+
+            # Boolean mask
+            mask_magenta = df_valid["Angle Uncertainty"] <= 5
+
+            handles = []  # collect legend entries
+
+            # --- Magenta points ---
+            if mask_magenta.any():
+                sc_magenta = ax.scatter(
+                    pts[mask_magenta, 0],
+                    pts[mask_magenta, 1],
+                    c='m',
+                    s=50,
+                    edgecolor='none',
+                    label="Angle\nuncertainty ≤ 5"
+                )
+                handles.append(sc_magenta)
+
+            # --- Regular colormap points ---
+            
+            if (~mask_magenta).any():
+                sc = ax.scatter(
+                    pts[~mask_magenta, 0],
+                    pts[~mask_magenta, 1],
+                    c=cols[~mask_magenta],
+                    cmap=cmap,
+                    s=50,
+                    edgecolor='none',
+                    norm=norm
+                )
+
+                cb = plt.colorbar(sc, ax=ax, fraction=0.035, pad=0.15)
+                cb.set_label("Angle uncertainty")
+            else:
+                # Create an all-white colormap
+                white_cmap = mpl.colors.ListedColormap(["white"])
+
+                # Create a ScalarMappable with no real data
+                dummy_sm = mpl.cm.ScalarMappable(
+                    norm=mpl.colors.Normalize(vmin=0, vmax=1),
+                    cmap=white_cmap
+                )
+
+                # Add the dummy colorbar
+                cb = plt.colorbar(dummy_sm, ax=ax, fraction=0.035, pad=0.15)
+
+                # Make completely invisible
+                cb.set_ticks([])
+                cb.set_ticklabels([])
+                cb.set_label("", fontsize=0)
+                cb.outline.set_visible(False)
+
+            # --- Legend ---
+            if handles:
+                ax.legend(
+                handles=handles,
+                loc="upper left",      # ← inside the simplex
+                bbox_to_anchor=(0.02, 0.98),
+                fontsize=7,
+                markerscale=0.7,
+                framealpha=0.7,
+                borderpad=0.2,
+                labelspacing=0.2
+            )
+
+        else:
+            sc = None
+
+        # ax.set_title(f"Perturbing dimension {corner_labels[dim]}", fontsize=14)
+        ax.set_aspect("equal")
+        ax.set_xlim([-0.2, 1.2])
+        ax.set_ylim([-0.2, 1.0])
+        # ax.set_xlim([-0.1, 1.1])
+        # ax.set_ylim([-0.1, (np.sqrt(3)/2) + 0.1])
+        ax.set_axis_off()
+
+    plt.savefig(save_path, dpi=300, bbox_inches="tight")
+    plt.close()
+
+    
+    
+plot_simplex_uncertainty_subplots("processed_points_formose.csv")
