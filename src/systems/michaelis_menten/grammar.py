@@ -1,4 +1,5 @@
 from mod import *
+from pathlib import Path
 
 # Substrate
 S = smiles("[S]", name="S", allowAbstract=True)
@@ -9,8 +10,8 @@ P = smiles("[P]", name="P", allowAbstract=True)
 # Represents the complex of substrate and enzyme bound together
 C = smiles("[C]", name="C", allowAbstract=True)
 
-path = "systems/michaelis_menten/rules/"
+rules_path = Path(__file__).resolve().parent / "rules"
 
-binding = ruleGML(path + "binding.gml")
-unbinding = ruleGML(path + "unbinding.gml")
-catalysis = ruleGML(path + "catalysis.gml")
+binding = ruleGML(str(rules_path / "binding.gml"))
+unbinding = ruleGML(str(rules_path / "unbinding.gml"))
+catalysis = ruleGML(str(rules_path / "catalysis.gml"))

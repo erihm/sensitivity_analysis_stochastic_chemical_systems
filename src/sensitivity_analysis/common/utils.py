@@ -22,6 +22,10 @@ class Point:
         self.margin_of_error = None
         self.vertical_simulations = None
         self.simulation_time = None
+        self.neighbor_means = None
+        self.neighbor_simulations = None
+        self.angle_uncertainties = None
+        self.target_met = None
 
     def __str__(self):
         return f"Input values {self.coordinates}"

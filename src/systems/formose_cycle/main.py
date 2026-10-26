@@ -92,7 +92,7 @@ if __name__ == "__main__":
 
 		c = 1
 		for neighbor in neighbor_points:
-			value, value_neighbor, simulation_time, iterations, moe, v_simulations, list_values, moe_nominal_50, moe_neighbor_50 = vertical_simulation(suggested_angle, coord, neighbor, output_measure, h, list_values_nominal_point, histo_path=histo_path)
+			value, value_neighbor, simulation_time, iterations, moe, v_simulations, list_values, moe_nominal_50, moe_neighbor_50 = vertical_simulation(suggested_angle, coord, neighbor, output_measure, list_values_nominal_point, histo_path=histo_path)
 			#list_values_nominal_point += list_values
 			neighbor_values.append(value_neighbor)
 			avg_moe_nominal.append(moe_nominal_50)

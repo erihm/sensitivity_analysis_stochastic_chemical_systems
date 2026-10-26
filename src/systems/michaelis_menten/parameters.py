@@ -26,8 +26,11 @@ ip_upper_limit = 1
 # Distance to neighbors (h)
 h = 0.5
 
-# Margin of Error
-suggested_angle = 5
-
 # Name for experiment folder
 folder_name = "michaelis_menten"
+
+# Sampling precision and computational budget
+suggested_angle = 5  # Angular width in degrees
+batch_size = 50
+max_batches = 10
+workers = 1

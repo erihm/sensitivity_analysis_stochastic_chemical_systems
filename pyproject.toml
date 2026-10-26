@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stochastic-chemical-sensitivity"
+version = "0.1.0"
+description = "Sensitivity analysis for stochastic chemical systems"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy==2.0.0",
+    "scipy==1.14.0",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<9",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sensitivity_analysis*", "systems*"]
+
+[tool.setuptools.package-data]
+"systems.michaelis_menten" = ["rules/*.gml"]
+"systems.formose_cycle" = ["rules/*.gml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
