@@ -3,15 +3,13 @@ import argparse
 import json
 from pathlib import Path
 
-from time import perf_counter
-
 from sensitivity_analysis.common.algorithm import sample_until_precise
-from systems.michaelis_menten import output_measures
+from systems.michaelis_menten import output_measures, parameters
 
 
 def main():
     parser = argparse.ArgumentParser(
-    description="Run a small Michaelis–Menten sensitivity experiment."
+        description="Run a small Michaelis–Menten sensitivity experiment."
     )
     parser.add_argument(
         "--time", type=float, default=1.0,
@@ -30,8 +28,8 @@ def main():
         help="Target angular width in degrees (default: 5).",
     )
     parser.add_argument(
-    "--output", type=Path,
-    help="Optional path for saving settings and results as JSON.",
+        "--output", type=Path,
+        help="Optional path for saving settings and results as JSON.",
     )
     args = parser.parse_args()
 
@@ -54,7 +52,6 @@ def main():
     ]
     names = ["binding", "unbinding", "catalysis"]
 
-    start = perf_counter()
     result = sample_until_precise(
         point=point,
         neighbors=neighbors,
@@ -63,28 +60,41 @@ def main():
         batch_size=args.batch_size,
         max_batches=args.max_batches,
         workers=1,
+        confidence_level=parameters.confidence_level,
+        time_limit=parameters.time_limit,
     )
 
-    print(f"Nominal mean: {result['nominal_mean']:.3f}")
+    if result["nominal_mean"] is None:
+        print("Nominal mean: unavailable")
+    else:
+        print(f"Nominal mean: {result['nominal_mean']:.3f}")
     print(f"Nominal observations: {len(result['nominal_samples'])}")
 
     for i, name in enumerate(names):
-        print(
-            f"{name}: "
-            f"gradient={result['gradient'][i]:.3f}, "
-            f"angular width={result['angle_uncertainties'][i]:.2f}°, "
-            f"observations={len(result['neighbor_samples'][i])}"
-        )
+        observations = len(result['neighbor_samples'][i])
+        if result["valid"]:
+            print(
+                f"{name}: "
+                f"gradient={result['gradient'][i]:.3f}, "
+                f"angular width={result['angle_uncertainties'][i]:.2f}°, "
+                f"observations={observations}"
+            )
+        else:
+            print(f"{name}: estimate unavailable, observations={observations}")
 
     print(f"All directions within target: {result['target_met']}")
-    print(f"Wall-clock seconds: {perf_counter() - start:.3f}")
+    print(f"Stop reason: {result['stop_reason']}")
+    print(f"Wall-clock seconds: {result['total_sim_time']:.3f}")
 
     if args.output is not None:
         report = {
             "settings": {
                 "system": "michaelis_menten",
                 "observable": "product_count_at_horizon",
-                "initial_molecule_counts": {"S": 500, "E": 10},
+                "initial_molecule_counts": {
+                    graph.name: count
+                    for graph, count in parameters.initial_state.items()
+                },
                 "simulation_horizon": args.time,
                 "point": point,
                 "neighbors": neighbors,
@@ -93,6 +103,8 @@ def main():
                 "batch_size": args.batch_size,
                 "max_batches": args.max_batches,
                 "workers": 1,
+                "confidence_level": parameters.confidence_level,
+                "time_limit": parameters.time_limit,
             },
             "results": {
                 "nominal_mean": result["nominal_mean"],
@@ -100,6 +112,15 @@ def main():
                 "gradient": result["gradient"],
                 "angle_uncertainties": result["angle_uncertainties"],
                 "target_met": result["target_met"],
+                "valid": result["valid"],
+                "stop_reason": result["stop_reason"],
+                "margin_of_error": result["margin_of_error"],
+                "neighbor_margins_of_error": result["neighbor_margins_of_error"],
+                "moe_nominal_50": result["moe_nominal_50"],
+                "moe_neighbor_50": result["moe_neighbor_50"],
+                "simulation_time": result["simulation_time"],
+                "iterations_per_simulation": result["iterations_per_simulation"],
+                "total_sim_time": result["total_sim_time"],
                 "nominal_observations": len(result["nominal_samples"]),
                 "neighbor_observations": [
                     len(samples) for samples in result["neighbor_samples"]

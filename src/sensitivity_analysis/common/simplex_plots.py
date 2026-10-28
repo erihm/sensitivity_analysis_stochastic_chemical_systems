@@ -1,34 +1,13 @@
 import json
-import os
-import json
 import matplotlib.pyplot as plt
-from matplotlib.gridspec import GridSpec
-from datetime import datetime
-import itertools
 import numpy as np
 import ast  # to safely parse the string tuple
-from mpl_toolkits.mplot3d import Axes3D
-from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 import pandas as pd
 from matplotlib import cm
 import matplotlib as mpl
+from sensitivity_analysis.common.utils import scale_vectors
 
 
-def scale_vectors(data, max_length):    
-    """
-    Function to scale down the gradients.
-    """
-    
-    factor = max(abs(val) for vector in data.values() for val in vector) / max_length
-
-    scaled_vectors = {}
-    for origin, destination in data.items():
-        scaled_vector = [destination[i] / factor for i in range(len(destination))] # multiply by 100 due to python quiver built in function
-        # scaled_vector = [destination[i] / factor * 100 for i in range(len(destination))] # multiply by 100 due to python quiver built in function
-        scaled_vectors[origin] = scaled_vector
-
-    return scaled_vectors              
-        
 def points_to_gradient_dict(points_json):
     """
     Converts a list of point dictionaries into a dictionary where
@@ -460,4 +439,5 @@ def plot_simplex_uncertainty_subplots(processed_csv_path, save_path="simplex_unc
 
     
     
-plot_simplex_uncertainty_subplots("processed_points_formose.csv")
+if __name__ == "__main__":
+    plot_simplex_uncertainty_subplots("processed_points_formose.csv")

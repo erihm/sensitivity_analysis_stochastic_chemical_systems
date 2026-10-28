@@ -1,11 +1,8 @@
 """ Output measures to analyze """
 
 from systems.michaelis_menten.stochsim import run_rr_sim
-from systems.michaelis_menten.grammar import *
+from systems.michaelis_menten.parameters import sim_length
 import numpy as np
-
-# Simulation time of each single simulation
-sim_length = 1000
 
 
 ## Time to create all product
@@ -16,7 +13,7 @@ def output_measure_time_create_product(point):#, graphDatabase):
     trace = sim.simulate(time=sim_length)
     iterations = len(trace)
     sim_time = trace.time
-    value = time_consume_substrate(trace)
+    value = time_create_product(trace)
     del sim, trace
 
     return value, iterations, sim_time  
@@ -30,6 +27,7 @@ def time_create_product(trace):
     for e in trace:
         e.action.applyTo(state)
         for v in state.net.dg.vertices:
+            # Historical completion target for the default 500 substrate molecules.
             if v.graph.name == "P" and state[v] == 500:
                 return e.time
     else: return -1
@@ -122,7 +120,7 @@ def ratio_product_substrate(trace):
         return -1
 
 
-## Average amount of complex C
+## Maximum amount of complex C (the historical name avg_C is retained)
 
 def output_measure_avg_C(point):#, graphDatabase):
 
@@ -136,6 +134,7 @@ def output_measure_avg_C(point):#, graphDatabase):
     return value, iterations, sim_time  
 
 def avg_C(trace):
+    """Return the maximum complex count; preserve the historical observable."""
     state = trace.initialState
     amount_C = []
 

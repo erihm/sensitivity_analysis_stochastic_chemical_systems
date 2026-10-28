@@ -1,2 +1,2 @@
-numpy==2.0.0
-scipy==1.14.0
+# Install the maintained package and its dependencies from pyproject.toml.
+-e .

@@ -3,15 +3,11 @@ Calculating neighbors of a given point and gradient vectors with the values asso
 """
 
 import csv
+from pathlib import Path
 import numpy as np
 
 def neighbors(base:list, distance_between_points):
-    """
-	Returns base point's neighbors. The spacing will be 0.02+objective_value of the base point. This way we minimize the uncertainty.
-
-	Input: base point P, spacing value that will be multiplied to the objective_value, objective_value.
-	Output: neighbor points (list of lists).
-	"""
+    """Return one forward coordinate neighbor, rounded to three decimals."""
 
     # Set the dimension
     dim = len(base)
@@ -57,9 +53,12 @@ def sensitivity_coefficient(data_vectors: dict, input_names, folder_path):
     """
     Given the gradient vectors, compute a numerical sensitivity coefficient based on the average of the absolute values of the gradient components.
     """
+    if not data_vectors:
+        print("No valid gradients; sensitivity coefficients were not calculated.")
+        return
     dimension_sums = None
     num_points = len(data_vectors)
-    file_path = folder_path + '/sensitivity_coefficients.csv'
+    file_path = Path(folder_path) / 'sensitivity_coefficients.csv'
     
     for gradient_vector in data_vectors.values():
         if dimension_sums is None:
@@ -70,22 +69,10 @@ def sensitivity_coefficient(data_vectors: dict, input_names, folder_path):
     
     averages = [sum_val / num_points for sum_val in dimension_sums]
     
-    # Check if file exists
-    try:
-        with open(file_path, 'r', newline='') as file:
-            pass
-        file_exists = True
-    except FileNotFoundError:
-        file_exists = False
-        
-    for i, n in enumerate(input_names):
-        row = [n, averages[i]]    
-        
-        # Open file in append mode and write the row
-        with open(file_path, 'a', newline='') as file:
-            writer = csv.writer(file)
-            if not file_exists:
-                # Write header only if file does not exist
-                writer.writerow(['Dimension', 'Sensitivity Coefficient'])
-            writer.writerow(row)
-    
+    file_exists = file_path.exists() and file_path.stat().st_size > 0
+    with file_path.open('a', newline='') as file:
+        writer = csv.writer(file)
+        if not file_exists:
+            writer.writerow(['Dimension', 'Sensitivity Coefficient'])
+        for i, name in enumerate(input_names):
+            writer.writerow([name, averages[i]])

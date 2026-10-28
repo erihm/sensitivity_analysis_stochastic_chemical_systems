@@ -1,10 +1,10 @@
 """ Simulation-related functions """
 
 import mod.stochsim as stoch
-from systems.michaelis_menten.grammar import *
+from systems.michaelis_menten.grammar import S, E, P, C, binding, unbinding, catalysis
 from systems.michaelis_menten.parameters import initial_state
  
-def run_rr_sim(point:list):#,graphDatabase=inputGraphs):
+def run_rr_sim(point):
 	"""
 	Function to run the stochastic simulation.
 
@@ -23,14 +23,13 @@ def run_rr_sim(point:list):#,graphDatabase=inputGraphs):
 			assert False
  
 	sim = stoch.Simulator(
-		graphDatabase=inputGraphs,
+		graphDatabase=[S, E, P, C],
 		expandNetwork=stoch.ExpandByStrategy(
-					inputRules
+					[binding, unbinding, catalysis]
 				),
 		initialState=initial_state,
 		draw=stoch.DrawMassAction(
 			reactionRate=reactionRate
-   			#outputRate=lambda v: (0.005, True) if v.graph == C else (0, True)
 		))
 
 	return sim

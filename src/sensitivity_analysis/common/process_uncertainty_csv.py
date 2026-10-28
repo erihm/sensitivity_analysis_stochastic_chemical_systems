@@ -22,4 +22,5 @@ def process_uncertainty_csv(input_csv_path, output_csv_path="processed_points.cs
 
     return out
 
-process_uncertainty_csv("statistical_data.csv")
+if __name__ == "__main__":
+    process_uncertainty_csv("statistical_data.csv")

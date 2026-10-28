@@ -28,23 +28,6 @@ def generate_simplex_points(num_dims, samples_per_dim, lower_limit=0, upper_limi
     distance_between_points = scaling_factor
     return points, distance_between_points
 
-# def generate_simplex_points(num_dims, samples_per_dim, filter_points=False):
-#     """
-#     Generates lattice points on an n-simplex and returns them as a list.
-#     """
-#     max_ = samples_per_dim + num_dims - 1
-#     points = []
-#     for c in combinations(range(max_), num_dims):
-#         c = list(c)
-#         point = [(y - x - 1) / (samples_per_dim - 1) * 100
-#                  for x, y in zip([-1] + c, c + [max_])]
-#         if not filter_points or (filter_points and all(coord > 0 for coord in point)):
-#             points.append(point)
-        
-#     distance_between_points = 1 / (samples_per_dim - 1)
-    
-#     return points, distance_between_points
-
 def generate_grid_points(n_dims, lower_bound, upper_bound, num_points_per_dim):
 
     # Generate 1D grid points for each dimension

@@ -1,11 +1,6 @@
-from systems.formose_cycle.grammar import *
+"""Settings for the Formose experiment."""
 
-# Notice more user input parameters in output_measures.py and in /sensitivity_analysis/common/algorithm
-
-from systems.michaelis_menten.grammar import *
-import numpy as np
-
-# Notice more user input parameters in output_measures.py and in /sensitivity_analysis/common/algorithm
+from systems.formose_cycle.grammar import formaldehyde, glycolaldehyde
 
 # Input dimensions
 dim = 3
@@ -27,11 +22,20 @@ input_names = {
 ip_lower_limit = 0
 ip_upper_limit = 1
 
-# Distance to neighbors (h)
+# Neighbor displacement as a fraction of the sampling-grid spacing
 h = 0.5
 
-# Margin of Error
-suggested_angle = 5
+# Horizon of each stochastic simulation, in model time units
+duration = 20
+
+# Sampling precision and computational budget
+suggested_angle = 5  # Angular width in degrees
+confidence_level = 0.95
+batch_size = 50
+max_batches = None  # Stop by precision or wall-clock time, as in the original
+time_limit = 300  # Wall-clock seconds per nominal point and its neighbors
+workers = 1
+histograms = False
 
 # Name for experiment folder
 folder_name = "formose_cycle"

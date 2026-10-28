@@ -1,11 +1,9 @@
 """ Output measures to analyze """
 
 from systems.formose_cycle.stochsim import run_rr_sim
-from systems.formose_cycle.grammar import *
-
-# Simulation time of each single simulation
-duration = 20
-iter = 500 
+from systems.formose_cycle.grammar import formaldehyde, glycolaldehyde
+from systems.formose_cycle.parameters import duration
+from mod import Graph, causality
 
 def is_carbohydrate(molecule_graph):
 	total_atoms = molecule_graph.numVertices
@@ -145,7 +143,7 @@ def amount_glycolaldehyde(trace):
 
     glycolaldehyde_n = 0
     for v in state.net.dg.vertices:
-        if glycolaldehyde.monomorphism(v.graph) != 0:
+        if glycolaldehyde.isomorphism(v.graph) != 0:
             glycolaldehyde_n += state[v]
 
     return glycolaldehyde_n
@@ -172,7 +170,7 @@ def amount_formaldehyde(trace):
 
     formaldehyde_n = 0
     for v in state.net.dg.vertices:
-        if formaldehyde.monomorphism(v.graph) != 0:
+        if formaldehyde.isomorphism(v.graph) != 0:
             formaldehyde_n += state[v]
 
     return formaldehyde_n #state[state.net.dg.findVertex(formaldehyde)]

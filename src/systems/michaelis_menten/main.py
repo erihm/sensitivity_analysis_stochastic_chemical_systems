@@ -1,94 +1,89 @@
-import sys
-import os
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '../../..')))
-from systems.michaelis_menten.parameters import *
-from systems.michaelis_menten.grammar import *
-from systems.michaelis_menten.output_measures import *
-from systems.michaelis_menten.utils import save_to_json
-from sensitivity_analysis.common.sampling import *
-from sensitivity_analysis.common.utils import *
-from sensitivity_analysis.common.gradient import *
-from sensitivity_analysis.common.algorithm import *
-from sensitivity_analysis.common.plotting import *
+"""Run the Michaelis–Menten sensitivity experiment."""
 
-if __name__ == "__main__":
+import argparse
 
-    # Number of points to sample approximately
-    n_points = int(sys.argv[1])
+import numpy as np
 
-    # Measure
-    measure = str(sys.argv[2])
-
-    # Sampling mode
-    sampling_method = str(sys.argv[3])
-
-    # Create folder for results of experiments
-    histo_path = folder_results(experiment="michaelis_menten", measure=measure, sampling_method=sampling_method)
-
-    # Sample points for input space
-    if sampling_method == "grid":
-        sampled_points, distance_between_points = generate_grid_points(dim, ip_lower_limit, ip_upper_limit, n_points)
-        sampled_points = np.round(sampled_points, decimal_digits)
-
-    elif sampling_method == "simplex":
-        sampled_points, distance_between_points = generate_simplex_points(dim-1, n_points, lower_limit=ip_lower_limit, upper_limit=ip_upper_limit)
-        sampled_points = np.round(sampled_points, decimal_digits)
-
-    elif sampling_method == "simplex_filtered":
-        sampled_points, distance_between_points = generate_simplex_points(dim-1, n_points, lower_limit=ip_lower_limit, upper_limit=ip_upper_limit, filter_points=True)
-        sampled_points = np.round(sampled_points, decimal_digits)
-
-    else: print("Wrong sampling method")
-
-    # Output measure
-    if measure == "product_yield":
-        output_measure = output_measure_product_yield
-
-    elif measure == "ratio":
-        output_measure = output_measure_ratio
-
-    elif measure == "avg_complex":
-        output_measure = output_measure_avg_C
-
-    elif measure == "time_consume_substrate":
-        output_measure = output_measure_time_consume_substrate
-
-    elif measure == "time_create_product":
-        output_measure = output_measure_time_create_product
-
-    else: print("Wrong measure")
+from systems.michaelis_menten import output_measures, parameters
+from sensitivity_analysis.common.algorithm import sample_until_precise
+from sensitivity_analysis.common.gradient import neighbors, sensitivity_coefficient
+from sensitivity_analysis.common.plotting import vector_field_2d
+from sensitivity_analysis.common.sampling import generate_grid_points, generate_simplex_points
+from sensitivity_analysis.common.utils import Point, folder_results, save_to_json, scale_vectors
 
 
-    ########## HERE STARTS THE MAIN WORKFLOW ##########
+def main():
+    measures = {
+        "product_yield": output_measures.output_measure_product_yield,
+        "ratio": output_measures.output_measure_ratio,
+        "avg_complex": output_measures.output_measure_avg_C,
+        "time_consume_substrate": output_measures.output_measure_time_consume_substrate,
+        "time_create_product": output_measures.output_measure_time_create_product,
+    }
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("n_points", type=int, help="Number of grid points per dimension, or simplex lattice resolution (at least 2).")
+    parser.add_argument("measure", choices=measures)
+    parser.add_argument("sampling_method", choices=["grid", "simplex", "simplex_filtered"])
+    parser.add_argument("--output-dir", default="results", help="Directory for result folders (default: results).")
+    args = parser.parse_args()
+    if args.n_points < 2:
+        parser.error("n_points must be at least 2.")
+
+    if args.sampling_method == "grid":
+        sampled_points, spacing = generate_grid_points(
+            parameters.dim, parameters.ip_lower_limit, parameters.ip_upper_limit,
+            args.n_points,
+        )
+    else:
+        sampled_points, spacing = generate_simplex_points(
+            parameters.dim - 1, args.n_points,
+            lower_limit=parameters.ip_lower_limit,
+            upper_limit=parameters.ip_upper_limit,
+            filter_points=args.sampling_method == "simplex_filtered",
+        )
+    if len(sampled_points) == 0:
+        parser.error("No points were sampled; increase n_points or choose another sampling method.")
+    sampled_points = np.round(sampled_points, parameters.decimal_digits)
+
+    result_path = folder_results(
+        experiment=parameters.folder_name, measure=args.measure,
+        sampling_method=args.sampling_method, output_dir=args.output_dir,
+    )
     data_complete = []
     data_vectors = {}
+    valid_vectors = {}
 
     for i, coord in enumerate(sampled_points):
         point = coord.tolist()
         neighbor_points = neighbors(
-            point,
-            distance_between_points=h * distance_between_points,
+            point, distance_between_points=parameters.h * spacing,
         )
-
         result = sample_until_precise(
             point=point,
             neighbors=neighbor_points,
-            output_measure=output_measure,
-            suggested_angle=suggested_angle,
-            batch_size=batch_size,
-            max_batches=max_batches,
-            workers=workers,
+            output_measure=measures[args.measure],
+            suggested_angle=parameters.suggested_angle,
+            batch_size=parameters.batch_size,
+            max_batches=parameters.max_batches,
+            workers=parameters.workers,
+            confidence_level=parameters.confidence_level,
+            time_limit=parameters.time_limit,
+            histo_path=result_path,
+            histograms=parameters.histograms,
         )
 
         record = Point(coordinates=point)
         record.id = i
-        record.objective_value = result["nominal_mean"]
-        record.gradient_vector = [
-            float(value) for value in result["gradient"]
-        ]
-        record.margin_of_error = float(
-            margin_of_error(result["nominal_samples"], confidence_level)
-        )
+        record.valid = result["valid"]
+        record.objective_value = result["nominal_mean"] if record.valid else -1
+        record.gradient_vector = result["gradient"] if record.valid else None
+        record.simulation_time = result["simulation_time"]
+        record.iterations_per_simulation = result["iterations_per_simulation"]
+        record.total_sim_time = result["total_sim_time"]
+        record.margin_of_error = result["margin_of_error"]
+        record.neighbor_margins_of_error = result["neighbor_margins_of_error"]
+        record.moe_nominal_50 = result["moe_nominal_50"]
+        record.moe_neighbor_50 = result["moe_neighbor_50"]
         record.vertical_simulations = len(result["nominal_samples"])
         record.neighbor_means = result["neighbor_means"]
         record.neighbor_simulations = [
@@ -96,35 +91,42 @@ if __name__ == "__main__":
         ]
         record.angle_uncertainties = result["angle_uncertainties"]
         record.target_met = result["target_met"]
-
+        record.stop_reason = result["stop_reason"]
         data_complete.append(record)
-        data_vectors[tuple(point)] = record.gradient_vector
+
+        if record.valid:
+            valid_vectors[tuple(point)] = record.gradient_vector
+            data_vectors[tuple(point)] = record.gradient_vector
+        else:
+            # A zero vector only positions the invalid-point marker in the plot.
+            data_vectors[tuple(point)] = [0.0] * parameters.dim
 
         print(
             f"Point {i}: gradient={record.gradient_vector}, "
             f"angular widths={record.angle_uncertainties}, "
-            f"target met={record.target_met}"
+            f"stop={record.stop_reason}"
         )
 
     if any(not record.target_met for record in data_complete):
         print(
-            "Some points reached the sampling limit before meeting "
-            "the precision target. Their estimates are included in "
-            "the plots; check target_met in data_complete.json."
+            "Some points did not meet the precision target. Valid estimates "
+            "are included in plots and sensitivity coefficients; invalid points "
+            "are marked. Check target_met, valid, and stop_reason in data_complete.json."
         )
 
-    scaled_data = scale_vectors(data_vectors, max_length=distance_between_points)
+    scaled_data = scale_vectors(data_vectors, max_length=spacing)
+    for record in data_complete:
+        if record.valid:
+            vector = scaled_data[tuple(record.coordinates)]
+            record.terminal_point_gradient_vector = [
+                coordinate + component
+                for coordinate, component in zip(record.coordinates, vector)
+            ]
 
-    # Saving terminal point
-    for p in data_complete:
-        if tuple(p.coordinates) in scaled_data:
-            p.terminal_point_gradient_vector = [p.coordinates[x] + scaled_data[tuple(p.coordinates)][x] for x in range(len(p.coordinates))]
+    save_to_json(data_complete, result_path)
+    vector_field_2d(scaled_data, result_path, data_complete, parameters.input_names)
+    sensitivity_coefficient(valid_vectors, parameters.input_names, result_path)
 
-    # Save to files
-    save_to_json(data_complete, histo_path)
 
-    # Grid of 2d plots
-    vector_field_2d(scaled_data, histo_path, data_complete, input_names)
-
-    # Sensitivity coefficients
-    sensitivity_coefficient(data_vectors, input_names, histo_path)
+if __name__ == "__main__":
+    main()

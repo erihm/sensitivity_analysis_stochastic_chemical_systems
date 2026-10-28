@@ -1,4 +1,4 @@
-from mod import *
+from mod import smiles, ruleGML
 from pathlib import Path
 
 # Substrate
