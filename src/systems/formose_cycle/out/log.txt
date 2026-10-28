@@ -1,9 +1,0 @@
-Running Python Interpreter -----------------------------------------
-Executing code from 'test.py'
-RNG seed: 978969941
-Printing
-End of code from 'test.py'
-
-real	0m0.069s
-user	0m0.049s
-sys	0m0.020s

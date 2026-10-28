@@ -1,6 +1,0 @@
-\babel@toc {english}{}\relax 
-\contentsline {subsection}{\numberline {0.0.1}Keto-enol isomerization -\textgreater {}}{2}{subsection.0.0.1}%
-\contentsline {subsection}{\numberline {0.0.2}Keto-enol isomerization \textless {}-}{2}{subsection.0.0.2}%
-\contentsline {subsection}{\numberline {0.0.3}Aldol Addition -\textgreater {}}{3}{subsection.0.0.3}%
-\contentsline {subsection}{\numberline {0.0.4}Aldol Addition \textless {}-}{3}{subsection.0.0.4}%
-\contentsline {subsection}{\numberline {0.0.5}EventTrace}{4}{subsection.0.0.5}%
